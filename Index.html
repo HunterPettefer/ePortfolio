@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunter Pettefer — About Me | Electrical Engineering ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070A0E',
+            surface: '#0E131B',
+            charcoal: '#262C36',
+            silver: '#C9CFD6',
+            navy: {
+              deep: '#163550',
+              DEFAULT: '#214D72',
+              bright: '#5B9BD5',
+            },
+            copper: {
+              deep: '#7E4D2B',
+              DEFAULT: '#9B643D',
+              bright: '#D68E5C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Dual-tone glow + engineering dot matrix in Light Mode */
+    .hero-surface {
+      background-color: #F7F8FA;
+      background-image:
+        radial-gradient(680px circle at 10% 15%, rgba(33, 77, 114, 0.15), transparent 60%),
+        radial-gradient(540px circle at 90% 25%, rgba(155, 100, 61, 0.14), transparent 58%),
+        radial-gradient(rgba(33, 77, 114, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .dark .hero-surface {
+      background-color: #070A0E;
+      background-image:
+        radial-gradient(640px circle at 12% 18%, rgba(33, 77, 114, 0.24), transparent 60%),
+        radial-gradient(500px circle at 88% 28%, rgba(155, 100, 61, 0.16), transparent 60%);
+      background-size: 100% 100%, 100% 100%;
+    }
+
+    /* Defined Card Hover-Pop Interactions (Matches Capstone Project.html & reflection.html) */
+    .card-pop {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-pop:hover {
+      transform: translateY(-4px);
+      border-color: #214D72;
+      box-shadow: 0 14px 30px -10px rgba(33, 77, 114, 0.22);
+    }
+
+    .dark .card-pop:hover {
+      border-color: #5B9BD5;
+      box-shadow: 0 14px 30px -10px rgba(91, 155, 213, 0.18);
+    }
+
+    .card-pop-copper {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-pop-copper:hover {
+      transform: translateY(-4px);
+      border-color: #9B643D;
+      box-shadow: 0 14px 30px -10px rgba(155, 100, 61, 0.24);
+    }
+
+    .dark .card-pop-copper:hover {
+      border-color: #D68E5C;
+      box-shadow: 0 14px 30px -10px rgba(214, 142, 92, 0.2);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Defined Initials Badge with Hover Animation */
+    .initials-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 4px 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-decoration: none;
+      color: #214D72;
+      background-color: rgba(33, 77, 114, 0.08);
+      border: 2px solid #214D72;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .dark .initials-badge {
+      color: #5B9BD5;
+      background-color: rgba(33, 77, 114, 0.22);
+      border-color: #5B9BD5;
+    }
+
+    .initials-badge:hover {
+      color: #9B643D;
+      border-color: #9B643D;
+      background-color: rgba(155, 100, 61, 0.1);
+    }
+
+    .dark .initials-badge:hover {
+      color: #D68E5C;
+      border-color: #D68E5C;
+      background-color: rgba(214, 142, 92, 0.15);
+    }
+
+    .initials-badge .letter {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .initials-badge .letter:nth-child(2) {
+      transition-delay: 0.05s;
+    }
+
+    .initials-badge:hover .letter {
+      animation: coolSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .initials-badge:hover .letter:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+
+    @keyframes coolSlideIn {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      40% {
+        transform: translateY(-120%);
+        opacity: 0;
+      }
+
+      41% {
+        transform: translateY(120%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#F7F8FA] text-[#0B1219] dark:bg-obsidian dark:text-[#EAECEF] font-sans antialiased selection:bg-navy selection:text-white transition-colors duration-300">
+
+  <!-- ===================================================================== -->
+  <!-- UNIFIED NAVIGATION BAR                                                -->
+  <!-- ===================================================================== -->
+  <header
+    class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-obsidian/85 border-b border-slate-200 dark:border-charcoal shadow-2xs dark:shadow-none">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="initials-badge" aria-label="Hunter Pettefer Home">
+          <span class="letter">H</span>
+          <span class="letter">P</span>
+        </a>
+        <a href="index.html"
+          class="font-bold tracking-tight text-sm sm:text-base text-[#0B1219] dark:text-white hover:text-navy dark:hover:text-navy-bright transition">
+          Hunter Pettefer
+        </a>
+      </div>
+      <!-- <a href="index.html" class="flex items-center gap-3 group">
+        <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-navy to-copper dark:from-navy-bright dark:to-copper-bright group-hover:scale-125 transition-transform"></span>
+        <span class="font-bold tracking-tight text-sm sm:text-base text-[#0B1219] dark:text-white">
+          Hunter Pettefer
+        </span>
+      </a> -->
+
+
+      <!-- Clean Typographic Page Links -->
+      <nav aria-label="Primary pages" class="hidden md:flex items-center gap-8 text-xs font-mono tracking-wide">
+        <a href="index.html" aria-current="page"
+          class="text-navy dark:text-navy-bright font-bold border-b-2 border-copper dark:border-copper-bright pb-0.5">
+          About Me
+        </a>
+        <a href="Capstone Project.html"
+          class="text-slate-600 dark:text-silver/70 hover:text-navy dark:hover:text-white transition">
+          Capstone Project
+        </a>
+        <a href="reflection.html"
+          class="text-slate-600 dark:text-silver/70 hover:text-navy dark:hover:text-white transition">
+          Reflection
+        </a>
+      </nav>
+
+      <!-- Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+          class="p-2 rounded-lg bg-slate-100 dark:bg-surface text-navy dark:text-copper-bright hover:bg-navy hover:text-white dark:hover:bg-surface border border-slate-200 dark:border-charcoal transition cursor-pointer">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+          class="md:hidden p-2 rounded-lg text-slate-700 dark:text-silver border border-slate-200 dark:border-charcoal cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu"
+      class="hidden md:hidden border-t border-slate-200 dark:border-charcoal bg-white dark:bg-obsidian px-5 py-4 space-y-2 font-mono text-xs">
+      <a href="index.html" aria-current="page" class="block py-2 text-navy dark:text-navy-bright font-bold">About Me</a>
+      <a href="Capstone Project.html" class="block py-2 text-slate-600 dark:text-silver">Capstone Project</a>
+      <a href="reflection.html" class="block py-2 text-slate-600 dark:text-silver">Reflection</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- EDITORIAL ASYMMETRIC SPLIT HERO                                     -->
+    <!-- =================================================================== -->
+    <section class="hero-surface border-b border-slate-200 dark:border-charcoal py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left 7 Cols: Bold Value Proposition & Concise Bio -->
+          <div class="lg:col-span-7 space-y-6">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-surface border border-copper/40 dark:border-charcoal shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-copper dark:bg-copper-bright"></span>
+              <span
+                class="font-mono text-xs font-semibold uppercase tracking-wider text-copper dark:text-copper-bright">
+                01 // About Me • UBC Okanagan
+              </span>
+            </div>
+
+            <h1
+              class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#0B1219] dark:text-white leading-[1.08]">
+              Designing reliable <span class="text-navy dark:text-navy-bright">hardware</span> & <span
+                class="text-copper dark:text-copper-bright">embedded</span> systems.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-700 dark:text-silver leading-relaxed max-w-xl">
+              I'm <strong class="text-[#0B1219] dark:text-white font-semibold">Hunter Pettefer</strong>, a B.A.Sc.
+              Electrical Engineering candidate (Class of 2027) at the University of British Columbia focused on circuit
+              design, firmware integration, and hands-on prototyping from concept to field-tested hardware.
+            </p>
+
+            <!-- Primary & Secondary Actions -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="Capstone Project.html"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-navy hover:bg-copper text-white font-semibold text-sm shadow-md shadow-navy/20 dark:shadow-none transition-colors duration-200">
+                <span>Explore Capstone Project</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#contact"
+                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-surface border-2 border-navy/25 dark:border-charcoal hover:border-copper dark:hover:border-copper-bright text-sm font-semibold text-navy dark:text-white transition">
+                <span>Contact & Links</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Portrait with Offset Navy-Copper Frame -->
+          <div class="lg:col-span-5 relative">
+            <div
+              class="hidden sm:block absolute -bottom-3 -right-3 w-full h-full rounded-2xl bg-gradient-to-br from-navy via-navy to-copper opacity-90 dark:opacity-45">
+            </div>
+
+            <div
+              class="card-pop relative rounded-2xl overflow-hidden bg-white dark:bg-surface border border-slate-300 dark:border-charcoal shadow-xl">
+              <!-- Replace src with ./assets/headshot.jpg -->
+              <div class="aspect-square w-full overflow-hidden bg-surface">
+                <img src="https://placehold.co/640x640/0E131B/5B9BD5?text=Hunter+Pettefer"
+                  alt="Portrait of Hunter Pettefer" class="w-full h-full object-cover" />
+              </div>
+              <!-- Spec Footer inside Portrait Frame -->
+              <div
+                class="px-5 py-4 bg-white dark:bg-surface border-t border-slate-200 dark:border-charcoal grid grid-cols-3 gap-2 font-mono text-xs">
+                <div>
+                  <span class="text-slate-400 dark:text-silver/60 block text-[10px] uppercase">Location</span>
+                  <span class="text-[#0B1219] dark:text-white font-semibold">Kelowna, BC</span>
+                </div>
+                <div class="text-center">
+                  <span class="text-slate-400 dark:text-silver/60 block text-[10px] uppercase">Focus</span>
+                  <span class="text-copper dark:text-copper-bright font-bold">Hardware / EE</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-400 dark:text-silver/60 block text-[10px] uppercase">Program</span>
+                  <span class="text-navy dark:text-navy-bright font-bold">B.A.Sc. '27</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01: BACKGROUND, ASPIRATIONS & MOTIVATIONS (HOVER-POP BOXES) -->
+    <!-- =================================================================== -->
+    <section class="bg-white dark:bg-obsidian py-16 sm:py-24 border-b border-slate-200 dark:border-charcoal">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-8">
+
+        <div class="reveal">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy dark:text-navy-bright">Engineer
+            Profile</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0B1219] dark:text-white mt-1">
+            Background, Ambitions & Technical Toolkit
+          </h2>
+        </div>
+
+        <!-- 3 Defined Hover-Pop Narrative Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Card 1: Academic Journey -->
+          <div
+            class="card-pop rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-6 shadow-xs flex flex-col justify-between">
+            <div>
+              <span
+                class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy/10 text-navy dark:bg-navy/30 dark:text-navy-bright mb-3">
+                01 // ACADEMIC JOURNEY
+              </span>
+              <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                Engineering Foundation
+              </h3>
+              <p class="text-sm text-slate-700 dark:text-silver leading-relaxed">
+                Through UBC’s School of Engineering (B.A.Sc., April 2027), I’ve built a foundation across circuit analysis, signal processing, embedded systems, and power electronics—pairing mathematical modeling with hardware execution. Lab projects taught me to treat discrepancies between simulation and silicon as diagnostic data. Designing a heart rate monitor sharpened my approach to analog signal conditioning and noise rejection, while building a brushless DC motor alongside a custom electronic speed controller (ESC) deepened my grasp of electromechanical integration, switching dynamics, and embedded control. 
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Career Aspirations -->
+          <div
+            class="card-pop-copper rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper p-6 shadow-xs flex flex-col justify-between">
+            <div>
+              <span
+                class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[#FDF2EA] text-copper-deep dark:bg-copper/20 dark:text-copper-bright border border-copper/35 mb-3">
+                02 // CAREER ASPIRATIONS
+              </span>
+              <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                Where I'm Headed
+              </h3>
+              <p class="text-sm text-slate-700 dark:text-silver leading-relaxed">
+                 Looking ahead, I aim to design resilient power systems, industrial automation, and embedded hardware products—drawing on hands-on work in electrical load analysis, single-line diagrams (SLDs), and cable routing and harness design. Power electronics is a major focus for me, sparked in coursework and reinforced in industry, and I’m exploring graduate study—potentially a Master’s in power electronics—while working toward my Professional Engineer (P.Eng.) designation and building practical, field-ready systems.               
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Personal Motivations -->
+          <div
+            class="card-pop rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-6 shadow-xs flex flex-col justify-between">
+            <div>
+              <span
+                class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy/10 text-navy dark:bg-navy/30 dark:text-navy-bright mb-3">
+                03 // PERSONAL MOTIVATIONS
+              </span>
+              <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                Beyond the Lab
+              </h3>
+              <p class="text-sm text-slate-700 dark:text-silver leading-relaxed">
+                [Share personal interests that reveal your character and curiosity—such as building custom electronics,
+                outdoor recreation in the Okanagan, or collaborative engineering competitions.]
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Defined Technical Skills Box -->
+        <div
+          class="card-pop rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal p-6 shadow-xs reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy dark:text-navy-bright shrink-0">
+              Technical Toolkit //
+            </span>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span
+                class="px-3 py-1.5 rounded-lg bg-navy text-white dark:bg-navy/25 dark:text-navy-bright border border-navy dark:border-navy/30 font-medium shadow-2xs">PCB
+                Design (KiCad / Psim)</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-navy text-white dark:bg-navy/25 dark:text-navy-bright border border-navy dark:border-navy/30 font-medium shadow-2xs">C
+                / C++ & Microcontrollers</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-navy text-white dark:bg-navy/25 dark:text-navy-bright border border-navy dark:border-navy/30 font-medium shadow-2xs">Python
+                & MATLAB</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#FDF2EA] text-copper-deep dark:bg-copper/20 dark:text-copper-bright border border-copper/40 font-semibold">Oscilloscope
+                & Bench Debug</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-[#FDF2EA] text-copper-deep dark:bg-copper/20 dark:text-copper-bright border border-copper/40 font-semibold">SolidWorks
+                & 3D Prototyping</span>
+              <span
+                class="px-3 py-1.5 rounded-lg bg-white dark:bg-obsidian text-slate-800 dark:text-silver border border-slate-300 dark:border-charcoal font-medium">SPICE
+                Simulation</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02: CO-OP EXPERIENCE (DEFINED HOVER-POP CARDS)              -->
+    <!-- =================================================================== -->
+    <section class="bg-[#EDF2F7] dark:bg-obsidian py-16 sm:py-24 border-b border-slate-200 dark:border-charcoal">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-8 reveal">
+          <span
+            class="font-mono text-xs font-bold uppercase tracking-wider text-copper dark:text-copper-bright">Industry
+            Experience</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0B1219] dark:text-white mt-1">
+            Co-op & Engineering Roles
+          </h2>
+        </div>
+
+        <div class="space-y-5">
+
+          <!-- Co-op Card 1 -->
+          <div
+            class="card-pop rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-l-4 border-l-navy p-6 sm:p-7 shadow-xs group reveal">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <div class="md:col-span-4 space-y-1.5">
+                <span
+                  class="inline-block font-mono text-xs px-2.5 py-0.5 rounded bg-navy/10 dark:bg-navy/30 text-navy dark:text-navy-bright font-bold">
+                  April 2025 – Present
+                </span>
+                <h3
+                  class="text-lg font-bold text-[#0B1219] dark:text-white group-hover:text-navy dark:group-hover:text-navy-bright transition-colors">
+                  Electrical Engineering Co-op
+                </h3>
+                <p class="text-sm font-semibold text-slate-600 dark:text-silver/80">
+                  Edison Motors • Golden, BC
+                </p>
+              </div>
+              <div class="md:col-span-8">
+                <ul
+                  class="space-y-2 text-sm text-slate-700 dark:text-silver leading-relaxed list-disc list-outside ml-4 marker:text-navy dark:marker:text-navy-bright">
+                  <li>Owned full-lifecycle multi-voltage LV electrical architecture for 2 hybrid prototype trucks,
+                    translating cross-functional mechanical and executive inputs into complete schematics, harness
+                    drawings, and J1939 CAN bus network topologies.</li>
+                  <li>Executed hands-on LV harness fabrication, vehicle wiring installation, and root-cause
+                    diagnostics—resolving voltage faults and J1939 CAN bus communication issues using Deutsch tooling
+                    and multimeters.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Co-op Card 2 -->
+          <div
+            class="card-pop-copper rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-l-4 border-l-copper p-6 sm:p-7 shadow-xs group reveal">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <div class="md:col-span-4 space-y-1.5">
+                <span
+                  class="inline-block font-mono text-xs px-2.5 py-0.5 rounded bg-[#FDF2EA] dark:bg-copper/20 text-copper-deep dark:text-copper-bright font-bold">
+                  Jun 2024 – Dec 2024
+                </span>
+                <h3
+                  class="text-lg font-bold text-[#0B1219] dark:text-white group-hover:text-copper dark:group-hover:text-copper-bright transition-colors">
+                  Electrical Engineering Co-op
+                </h3>
+                <p class="text-sm font-semibold text-slate-600 dark:text-silver/80">
+                  Canal Marine and Industrial • Vancouver, BC
+                </p>
+              </div>
+              <div class="md:col-span-8">
+                <ul
+                  class="space-y-2 text-sm text-slate-700 dark:text-silver leading-relaxed list-disc list-outside ml-4 marker:text-copper dark:marker:text-copper-bright">
+                  <li>Drafted detailed shipboard cable routing and termination diagrams in CADMATIC, while revising
+                    single-line diagrams (SLDs) to maintain accurate, production-ready marine electrical schematics.
+                  </li>
+                  <li>Integrated third-party auxiliary systems into vessel electrical architectures during the design
+                    phase by analyzing equipment interfaces and translating Vendor-Furnished Information (VFI) into
+                    project drawing packages.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03: OTHER PROJECTS & ACHIEVEMENTS                           -->
+    <!-- =================================================================== -->
+    <section class="bg-[#F7F8FA] dark:bg-obsidian py-16 sm:py-24 border-b border-slate-200 dark:border-charcoal">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy dark:text-navy-bright">Selected
+              Work</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0B1219] dark:text-white mt-1">
+              Other Projects & Achievements
+            </h2>
+          </div>
+          <a href="Capstone Project.html"
+            class="font-mono text-xs font-bold text-copper dark:text-copper-bright hover:underline">
+            View Featured Capstone Project →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Project Card 1 -->
+          <a href="project-1.html" target="_blank" rel="noopener noreferrer"
+            class="card-pop group rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy shadow-xs p-6 flex flex-col justify-between reveal">
+            <div>
+              <div
+                class="flex items-center justify-between font-mono text-xs text-navy dark:text-silver/60 font-semibold mb-4">
+                <span>PROJECT // 01</span>
+                <span
+                  class="text-navy dark:text-navy-bright group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-[#0B1219] dark:text-white group-hover:text-navy dark:group-hover:text-navy-bright transition-colors mb-2">
+                [Course or Personal Build #1]
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-silver leading-relaxed mb-6">
+                [2 sentences: What you built, hardware/firmware tools used, and the key performance metric achieved.]
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span
+                class="px-2.5 py-1 rounded-md bg-navy/10 dark:bg-obsidian text-navy dark:text-silver border border-navy/20 dark:border-charcoal font-medium">Embedded
+                C</span>
+              <span
+                class="px-2.5 py-1 rounded-md bg-navy/10 dark:bg-obsidian text-navy dark:text-silver border border-navy/20 dark:border-charcoal font-medium">PCB
+                Design</span>
+            </div>
+          </a>
+
+          <!-- Project Card 2 -->
+          <a href="[https://github.com/yourusername/project-2]" target="_blank" rel="noopener noreferrer"
+            class="card-pop group rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy shadow-xs p-6 flex flex-col justify-between reveal">
+            <div>
+              <div
+                class="flex items-center justify-between font-mono text-xs text-navy dark:text-silver/60 font-semibold mb-4">
+                <span>PROJECT // 02</span>
+                <span
+                  class="text-navy dark:text-navy-bright group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+              </div>
+              <h3
+                class="text-lg font-bold text-[#0B1219] dark:text-white group-hover:text-navy dark:group-hover:text-navy-bright transition-colors mb-2">
+                [Design Competition or Lab Build #2]
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-silver leading-relaxed mb-6">
+                [2 sentences: Your specific technical contribution, simulation or prototyping method, and verified
+                result.]
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span
+                class="px-2.5 py-1 rounded-md bg-navy/10 dark:bg-obsidian text-navy dark:text-silver border border-navy/20 dark:border-charcoal font-medium">MATLAB</span>
+              <span
+                class="px-2.5 py-1 rounded-md bg-navy/10 dark:bg-obsidian text-navy dark:text-silver border border-navy/20 dark:border-charcoal font-medium">Sensors</span>
+            </div>
+          </a>
+
+          <!-- Achievement Card 3 -->
+          <div
+            class="card-pop-copper rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper shadow-xs p-6 flex flex-col justify-between reveal">
+            <div>
+              <div
+                class="flex items-center justify-between font-mono text-xs text-copper dark:text-copper-bright font-bold mb-4">
+                <span>ACHIEVEMENT</span>
+                <span>★</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                [Scholarship, Dean's List, or Club Role]
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-silver leading-relaxed mb-6">
+                [Brief note on an academic honor, UBC engineering society leadership role, or technical certification
+                earned.]
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span
+                class="px-2.5 py-1 rounded-md bg-[#FDF2EA] dark:bg-copper/20 text-copper-deep dark:text-copper-bright border border-copper/35 font-semibold">UBC
+                Engineering</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04: HIGH-CONTRAST STEEL NAVY CONTACT ANCHOR BANNER          -->
+    <!-- =================================================================== -->
+    <section id="contact" class="bg-white dark:bg-obsidian py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <div
+          class="card-pop-copper rounded-2xl bg-navy dark:bg-surface border border-navy-deep dark:border-charcoal shadow-xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8 text-white">
+          <div class="max-w-xl space-y-2">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-copper-bright">Get in Touch</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">
+              Let's connect on hardware, co-op roles, or engineering projects.
+            </h2>
+            <p class="text-sm text-slate-200 dark:text-silver leading-relaxed">
+              Reach out anytime to discuss my Capstone design, embedded hardware work, or upcoming engineering
+              opportunities.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="mailto:[hunter.pettefer@email.com]"
+              class="px-5 py-3 rounded-xl bg-copper hover:bg-copper-deep text-white font-semibold text-sm shadow-md transition">
+              Email Me
+            </a>
+            <a href="[https://linkedin.com/in/yourhandle]" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl bg-white text-navy hover:bg-slate-100 dark:bg-navy dark:text-white dark:hover:bg-navy/90 font-semibold text-sm transition">
+              LinkedIn
+            </a>
+            <a href="[https://github.com/yourusername]" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl border border-white/30 hover:border-copper-bright text-white font-semibold text-sm transition">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#F7F8FA] dark:bg-obsidian border-t border-slate-200 dark:border-charcoal py-8">
+    <div
+      class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-silver/60">
+      
+      <p>© 2026 Hunter Pettefer • Electrical Engineering ePortfolio · Layout assisted by AI</p>
+      <div class="flex items-center gap-6 font-mono">
+        <a href="index.html" class="text-navy dark:text-navy-bright font-bold">About Me</a>
+        <a href="Capstone Project.html" class="hover:text-[#0B1219] dark:hover:text-white transition">Capstone
+          Project</a>
+        <a href="reflection.html" class="hover:text-[#0B1219] dark:hover:text-white transition">Reflection</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem('hp-portfolio-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark');
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('hp-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+
+</html>

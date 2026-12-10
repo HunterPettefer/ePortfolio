@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunter Pettefer — Engineering Reflection | Engineering ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070A0E',
+            surface: '#0E131B',
+            charcoal: '#262C36',
+            silver: '#C9CFD6',
+            navy: {
+              deep: '#163550',
+              DEFAULT: '#214D72',
+              bright: '#5B9BD5',
+            },
+            copper: {
+              deep: '#7E4D2B',
+              DEFAULT: '#9B643D',
+              bright: '#D68E5C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-surface {
+      background-color: #F7F8FA;
+      background-image:
+        radial-gradient(680px circle at 10% 15%, rgba(33, 77, 114, 0.15), transparent 60%),
+        radial-gradient(540px circle at 90% 25%, rgba(155, 100, 61, 0.14), transparent 58%),
+        radial-gradient(rgba(33, 77, 114, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .dark .hero-surface {
+      background-color: #070A0E;
+      background-image:
+        radial-gradient(640px circle at 12% 18%, rgba(33, 77, 114, 0.24), transparent 60%),
+        radial-gradient(500px circle at 88% 28%, rgba(155, 100, 61, 0.16), transparent 60%);
+      background-size: 100% 100%, 100% 100%;
+    }
+
+    /* Defined Card Hover-Pop Interactions */
+    .card-pop {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-pop:hover {
+      transform: translateY(-4px);
+      border-color: #214D72;
+      box-shadow: 0 14px 30px -10px rgba(33, 77, 114, 0.22);
+    }
+
+    .dark .card-pop:hover {
+      border-color: #5B9BD5;
+      box-shadow: 0 14px 30px -10px rgba(91, 155, 213, 0.18);
+    }
+
+    .card-pop-copper {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-pop-copper:hover {
+      transform: translateY(-4px);
+      border-color: #9B643D;
+      box-shadow: 0 14px 30px -10px rgba(155, 100, 61, 0.24);
+    }
+
+    .dark .card-pop-copper:hover {
+      border-color: #D68E5C;
+      box-shadow: 0 14px 30px -10px rgba(214, 142, 92, 0.2);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Defined Initials Badge with Hover Animation */
+    .initials-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 4px 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-decoration: none;
+      color: #214D72;
+      background-color: rgba(33, 77, 114, 0.08);
+      border: 2px solid #214D72;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .dark .initials-badge {
+      color: #5B9BD5;
+      background-color: rgba(33, 77, 114, 0.22);
+      border-color: #5B9BD5;
+    }
+
+    .initials-badge:hover {
+      color: #9B643D;
+      border-color: #9B643D;
+      background-color: rgba(155, 100, 61, 0.1);
+    }
+
+    .dark .initials-badge:hover {
+      color: #D68E5C;
+      border-color: #D68E5C;
+      background-color: rgba(214, 142, 92, 0.15);
+    }
+
+    .initials-badge .letter {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .initials-badge .letter:nth-child(2) {
+      transition-delay: 0.05s;
+    }
+
+    .initials-badge:hover .letter {
+      animation: coolSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .initials-badge:hover .letter:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+
+    @keyframes coolSlideIn {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      40% {
+        transform: translateY(-120%);
+        opacity: 0;
+      }
+
+      41% {
+        transform: translateY(120%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#F7F8FA] text-[#0B1219] dark:bg-obsidian dark:text-[#EAECEF] font-sans antialiased selection:bg-navy selection:text-white transition-colors duration-300">
+
+  <!-- ===================================================================== -->
+  <!-- UNIFIED NAVIGATION BAR                                                -->
+  <!-- ===================================================================== -->
+  <header
+    class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-obsidian/85 border-b border-slate-200 dark:border-charcoal shadow-2xs dark:shadow-none">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="initials-badge" aria-label="Hunter Pettefer Home">
+          <span class="letter">H</span>
+          <span class="letter">P</span>
+        </a>
+        <a href="index.html"
+          class="font-bold tracking-tight text-sm sm:text-base text-[#0B1219] dark:text-white hover:text-navy dark:hover:text-navy-bright transition">
+          Hunter Pettefer
+        </a>
+      </div>
+
+      <!-- Clean Typographic Page Links -->
+      <nav aria-label="Primary pages" class="hidden md:flex items-center gap-8 text-xs font-mono tracking-wide">
+        <a href="index.html"
+          class="text-slate-600 dark:text-silver/70 hover:text-navy dark:hover:text-white transition">
+          About Me
+        </a>
+        <a href="Capstone Project.html"
+          class="text-slate-600 dark:text-silver/70 hover:text-navy dark:hover:text-white transition">
+          Capstone Project
+        </a>
+        <a href="reflection.html" aria-current="page"
+          class="text-navy dark:text-navy-bright font-bold border-b-2 border-copper dark:border-copper-bright pb-0.5">
+          Reflection
+        </a>
+      </nav>
+
+      <!-- Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+          class="p-2 rounded-lg bg-slate-100 dark:bg-surface text-navy dark:text-copper-bright hover:bg-navy hover:text-white dark:hover:bg-surface border border-slate-200 dark:border-charcoal transition cursor-pointer">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+          class="md:hidden p-2 rounded-lg text-slate-700 dark:text-silver border border-slate-200 dark:border-charcoal cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu"
+      class="hidden md:hidden border-t border-slate-200 dark:border-charcoal bg-white dark:bg-obsidian px-5 py-4 space-y-2 font-mono text-xs">
+      <a href="index.html" class="block py-2 text-slate-600 dark:text-silver">About Me</a>
+      <a href="Capstone Project.html" class="block py-2 text-slate-600 dark:text-silver">Capstone Project</a>
+      <a href="reflection.html" aria-current="page"
+        class="block py-2 text-navy dark:text-navy-bright font-bold">Reflection</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- REFLECTION HERO HEADER                                              -->
+    <!-- =================================================================== -->
+    <section class="hero-surface border-b border-slate-200 dark:border-charcoal py-16 sm:py-22">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-surface border border-copper/40 dark:border-charcoal shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-copper dark:bg-copper-bright"></span>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-copper dark:text-copper-bright">
+              03 // Engineering Reflection
+            </span>
+          </span>
+
+          <span id="word-count-badge"
+            class="px-3.5 py-1 rounded-full bg-navy text-white dark:bg-navy/30 dark:text-navy-bright border border-navy dark:border-navy/40 font-mono text-xs font-semibold">
+            Reflection Body: -- words (Target: ~300)
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0B1219] dark:text-white leading-[1.1]">
+          Learning, Growth & <span class="text-navy dark:text-navy-bright">Professional</span> <span
+            class="text-copper dark:text-copper-bright">Responsibility</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-700 dark:text-silver leading-relaxed max-w-3xl">
+          A first-person reflection synthesizing what I learned about the engineering design process, essential
+          professional attributes, societal accountability, and my personal growth plan.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4 DEFINED HOVER-POP CARDS (~300 WORDS TOTAL, FIRST-PERSON)          -->
+    <!-- =================================================================== -->
+    <section class="bg-[#EDF2F7] dark:bg-obsidian py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div id="reflection-body" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Card 1: Design Process -->
+          <article
+            class="card-pop rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-7 sm:p-8 shadow-xs flex flex-col justify-between reveal">
+            <div>
+              <span
+                class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy/10 text-navy dark:bg-navy/30 dark:text-navy-bright mb-3">
+                01 // THE DESIGN PROCESS
+              </span>
+              <h2 class="text-lg font-bold text-[#0B1219] dark:text-white mb-3">
+                What did you learn about the design process from your experience in this course?
+              </h2>
+              <p class="reflection-text text-sm sm:text-base text-slate-700 dark:text-silver leading-relaxed">
+                Through this Capstone course, I learned that effective engineering design is rarely linear, and early
+                assumptions must be tested quickly. Rather than jumping straight into building a polished prototype, I
+                saw how low-fidelity sketches, benchtop failure testing, and structured trade-off matrices prevented
+                costly rework. Embracing iteration allowed my team to identify mechanical and electrical bottlenecks
+                early, turning initial setbacks into measurable performance improvements in our final validated system.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2: Engineer Attributes -->
+          <article
+            class="card-pop-copper rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper p-7 sm:p-8 shadow-xs flex flex-col justify-between reveal">
+            <div>
+              <span
+                class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[#FDF2EA] text-copper-deep dark:bg-copper/20 dark:text-copper-bright border border-copper/35 mb-3">
+                02 // KEY ATTRIBUTES
+              </span>
+              <h2 class="text-lg font-bold text-[#0B1219] dark:text-white mb-3">
+                What are the most important attributes of an engineer based on your experience?
+              </h2>
+              <p class="reflection-text text-sm sm:text-base text-slate-700 dark:text-silver leading-relaxed">
+                My experiences in this course showed me that technical skill alone does not define a strong engineer;
+                adaptability, intellectual honesty, and clear communication are equally essential. When test data
+                contradicted our initial design expectations, staying objective and listening to teammates' perspectives
+                kept us focused on root causes. Translating complex technical constraints into clear, actionable
+                decisions across disciplines proved just as critical as circuit analysis or CAD modeling.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3: Role in Society -->
+          <article
+            class="card-pop-copper rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper p-7 sm:p-8 shadow-xs flex flex-col justify-between reveal">
+            <div>
+              <span
+                class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[#FDF2EA] text-copper-deep dark:bg-copper/20 dark:text-copper-bright border border-copper/35 mb-3">
+                03 // SOCIETAL RESPONSIBILITY
+              </span>
+              <h2 class="text-lg font-bold text-[#0B1219] dark:text-white mb-3">
+                How has this project shaped your view of a professional engineer's role in society?
+              </h2>
+              <p class="reflection-text text-sm sm:text-base text-slate-700 dark:text-silver leading-relaxed">
+                Working on this project deepened my understanding of a professional engineer's paramount responsibility
+                to public safety, welfare, and sustainability. Every component rating, safety factor, and failure mode
+                carries real consequences for end-users and the surrounding environment. I now appreciate that
+                professional engineering requires rigorous empirical verification, transparent communication of system
+                limitations, and ethical accountability long before any design is deployed in society.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4: Strengths & Growth Plan -->
+          <article
+            class="card-pop rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-7 sm:p-8 shadow-xs flex flex-col justify-between reveal">
+            <div>
+              <span
+                class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy/10 text-navy dark:bg-navy/30 dark:text-navy-bright mb-3">
+                04 // STRENGTHS & GROWTH
+              </span>
+              <h2 class="text-lg font-bold text-[#0B1219] dark:text-white mb-3">
+                What strengths do you bring, where do you need growth, and how will you build it?
+              </h2>
+              <p class="reflection-text text-sm sm:text-base text-slate-700 dark:text-silver leading-relaxed">
+                Across my time in the School of Engineering, I have developed strong hands-on prototyping, circuit
+                debugging, and systematic troubleshooting strengths. Moving forward, I want to grow in upfront
+                statistical tolerance analysis and long-term project scheduling. I plan to facilitate this growth by
+                seeking mentorship during upcoming co-op placements, applying formal risk-management frameworks early in
+                projects, and reviewing industry design standards before fabrication.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#F7F8FA] dark:bg-obsidian border-t border-slate-200 dark:border-charcoal py-8">
+    <div
+      class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-silver/60">
+      <p>© 2026 Hunter Pettefer • Electrical Engineering ePortfolio</p>
+      <div class="flex items-center gap-6 font-mono">
+        <a href="index.html" class="hover:text-[#0B1219] dark:hover:text-white transition">About Me</a>
+        <a href="Capstone Project.html" class="hover:text-[#0B1219] dark:hover:text-white transition">Capstone
+          Project</a>
+        <a href="reflection.html" class="text-navy dark:text-navy-bright font-bold">Reflection</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem('hp-portfolio-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark');
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('hp-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Live Word Counter for the 4 reflection paragraphs
+      const paragraphs = document.querySelectorAll('.reflection-text');
+      let totalWords = 0;
+      paragraphs.forEach(p => {
+        const words = p.textContent.trim().split(/\s+/).filter(Boolean);
+        totalWords += words.length;
+      });
+      const badge = document.getElementById('word-count-badge');
+      if (badge) {
+        badge.textContent = `Reflection Body: ${totalWords} words (Target: ~300)`;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunter Pettefer — Capstone Project Entry | Engineering ePortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070A0E',
+            surface: '#0E131B',
+            charcoal: '#262C36',
+            silver: '#C9CFD6',
+            navy: {
+              deep: '#163550',
+              DEFAULT: '#214D72',
+              bright: '#5B9BD5',
+            },
+            copper: {
+              deep: '#7E4D2B',
+              DEFAULT: '#9B643D',
+              bright: '#D68E5C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Dual-tone glow + engineering dot matrix in Light Mode */
+    .hero-surface {
+      background-color: #F7F8FA;
+      background-image:
+        radial-gradient(680px circle at 10% 15%, rgba(33, 77, 114, 0.15), transparent 60%),
+        radial-gradient(540px circle at 90% 25%, rgba(155, 100, 61, 0.14), transparent 58%),
+        radial-gradient(rgba(33, 77, 114, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .dark .hero-surface {
+      background-color: #070A0E;
+      background-image:
+        radial-gradient(640px circle at 12% 18%, rgba(33, 77, 114, 0.24), transparent 60%),
+        radial-gradient(500px circle at 88% 28%, rgba(155, 100, 61, 0.16), transparent 60%);
+      background-size: 100% 100%, 100% 100%;
+    }
+
+    /* Defined Card Hover-Pop Interactions */
+    .card-pop {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-pop:hover {
+      transform: translateY(-4px);
+      border-color: #214D72;
+      box-shadow: 0 14px 30px -10px rgba(33, 77, 114, 0.22);
+    }
+
+    .dark .card-pop:hover {
+      border-color: #5B9BD5;
+      box-shadow: 0 14px 30px -10px rgba(91, 155, 213, 0.18);
+    }
+
+    .card-pop-copper {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-pop-copper:hover {
+      transform: translateY(-4px);
+      border-color: #9B643D;
+      box-shadow: 0 14px 30px -10px rgba(155, 100, 61, 0.24);
+    }
+
+    .dark .card-pop-copper:hover {
+      border-color: #D68E5C;
+      box-shadow: 0 14px 30px -10px rgba(214, 142, 92, 0.2);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Defined Initials Badge with Hover Animation */
+    .initials-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 4px 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-decoration: none;
+      color: #214D72;
+      background-color: rgba(33, 77, 114, 0.08);
+      border: 2px solid #214D72;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .dark .initials-badge {
+      color: #5B9BD5;
+      background-color: rgba(33, 77, 114, 0.22);
+      border-color: #5B9BD5;
+    }
+
+    .initials-badge:hover {
+      color: #9B643D;
+      border-color: #9B643D;
+      background-color: rgba(155, 100, 61, 0.1);
+    }
+
+    .dark .initials-badge:hover {
+      color: #D68E5C;
+      border-color: #D68E5C;
+      background-color: rgba(214, 142, 92, 0.15);
+    }
+
+    .initials-badge .letter {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .initials-badge .letter:nth-child(2) {
+      transition-delay: 0.05s;
+    }
+
+    .initials-badge:hover .letter {
+      animation: coolSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .initials-badge:hover .letter:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+
+    @keyframes coolSlideIn {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      40% {
+        transform: translateY(-120%);
+        opacity: 0;
+      }
+
+      41% {
+        transform: translateY(120%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-[#F7F8FA] text-[#0B1219] dark:bg-obsidian dark:text-[#EAECEF] font-sans antialiased selection:bg-navy selection:text-white transition-colors duration-300">
+
+  <!-- ===================================================================== -->
+  <!-- UNIFIED NAVIGATION BAR                                                -->
+  <!-- ===================================================================== -->
+  <header
+    class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-obsidian/85 border-b border-slate-200 dark:border-charcoal shadow-2xs dark:shadow-none">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="initials-badge" aria-label="Hunter Pettefer Home">
+          <span class="letter">H</span>
+          <span class="letter">P</span>
+        </a>
+        <a href="index.html"
+          class="font-bold tracking-tight text-sm sm:text-base text-[#0B1219] dark:text-white hover:text-navy dark:hover:text-navy-bright transition">
+          Hunter Pettefer
+        </a>
+      </div>
+
+      <!-- Clean Typographic Page Links -->
+      <nav aria-label="Primary pages" class="hidden md:flex items-center gap-8 text-xs font-mono tracking-wide">
+        <a href="index.html"
+          class="text-slate-600 dark:text-silver/70 hover:text-navy dark:hover:text-white transition">
+          01. ABOUT ME
+        </a>
+        <a href="Capstone Project.html" aria-current="page"
+          class="text-navy dark:text-navy-bright font-bold border-b-2 border-copper dark:border-copper-bright pb-0.5">
+          02. CAPSTONE PROJECT
+        </a>
+        <a href="reflection.html"
+          class="text-slate-600 dark:text-silver/70 hover:text-navy dark:hover:text-white transition">
+          Reflection
+        </a>
+      </nav>
+
+      <!-- Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+          class="p-2 rounded-lg bg-slate-100 dark:bg-surface text-navy dark:text-copper-bright hover:bg-navy hover:text-white dark:hover:bg-surface border border-slate-200 dark:border-charcoal transition cursor-pointer">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+          class="md:hidden p-2 rounded-lg text-slate-700 dark:text-silver border border-slate-200 dark:border-charcoal cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu"
+      class="hidden md:hidden border-t border-slate-200 dark:border-charcoal bg-white dark:bg-obsidian px-5 py-4 space-y-2 font-mono text-xs">
+      <a href="index.html" class="block py-2 text-slate-600 dark:text-silver">01. ABOUT ME</a>
+      <a href="Capstone Project.html" aria-current="page"
+        class="block py-2 text-navy dark:text-navy-bright font-bold">02. CAPSTONE PROJECT</a>
+      <a href="reflection.html" class="block py-2 text-slate-600 dark:text-silver">Reflection</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- PROJECT HERO HEADER                                                 -->
+    <!-- =================================================================== -->
+    <section class="hero-surface border-b border-slate-200 dark:border-charcoal py-16 sm:py-22">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-6">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-surface border border-copper/40 dark:border-charcoal shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-copper dark:bg-copper-bright"></span>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-copper dark:text-copper-bright">
+              02 // Capstone Project Entry
+            </span>
+          </span>
+          <span
+            class="px-3 py-1 rounded-full bg-navy text-white dark:bg-navy/30 dark:text-navy-bright border border-navy dark:border-navy/40 font-mono text-xs font-medium">
+            [Course Code • Fall 2026]
+          </span>
+        </div>
+
+        <h1
+          class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0B1219] dark:text-white leading-[1.1] max-w-4xl">
+          [Capstone Project Title: e.g., Automated Grid-Tied Energy Monitor & Load Controller]
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-700 dark:text-silver leading-relaxed max-w-3xl">
+          [Concise 2–3 sentence executive summary written for an industry engineer: state the problem solved, your core
+          hardware/firmware architecture, and the validated performance outcome.]
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
+          <a href="[https://github.com/yourusername/capstone-repo]" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy hover:bg-copper text-white font-semibold shadow-sm transition-colors duration-200">
+            <span>GitHub Repository & Firmware</span>
+            <span>↗</span>
+          </a>
+          <span
+            class="px-4 py-3 rounded-xl bg-white dark:bg-surface border border-slate-300 dark:border-charcoal text-slate-700 dark:text-silver font-medium">
+            My Role: <strong class="text-copper dark:text-copper-bright">[Hardware & Embedded Lead]</strong>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01: DUAL-AUDIENCE FRAMING (NON-ENGINEERING VS. ENGINEERING) -->
+    <!-- =================================================================== -->
+    <section class="bg-white dark:bg-obsidian py-16 sm:py-20 border-b border-slate-200 dark:border-charcoal">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-8 reveal">
+          <span
+            class="font-mono text-xs font-bold uppercase tracking-wider text-copper dark:text-copper-bright">Executive
+            Framing</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0B1219] dark:text-white mt-1">
+            Project Overview: Two Perspectives
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Non-Engineering Perspective Card -->
+          <div
+            class="card-pop-copper rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper p-6 sm:p-7 shadow-xs reveal">
+            <span
+              class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[#FDF2EA] text-copper-deep dark:bg-copper/20 dark:text-copper-bright border border-copper/35 mb-3">
+              NON-ENGINEERING PERSPECTIVE
+            </span>
+            <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+              Real-World Problem & Everyday Impact
+            </h3>
+            <p class="text-sm text-slate-700 dark:text-silver leading-relaxed">
+              [Write 3–4 jargon-free sentences explaining why this project matters to everyday users, businesses, or
+              communities—focusing on safety, cost savings, reliability, or environmental impact without technical
+              acronyms.]
+            </p>
+          </div>
+
+          <!-- Engineering Perspective Card -->
+          <div
+            class="card-pop rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-6 sm:p-7 shadow-xs reveal">
+            <span
+              class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy text-white dark:bg-navy/30 dark:text-navy-bright border border-navy dark:border-navy/40 mb-3">
+              ENGINEERING PERSPECTIVE
+            </span>
+            <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mb-3">
+              System Architecture & Key Metrics
+            </h3>
+            <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+              <div class="p-3 rounded-xl bg-white dark:bg-obsidian border border-slate-200 dark:border-charcoal">
+                <span class="text-slate-500 dark:text-silver/60 block text-[11px]">Primary Accuracy</span>
+                <strong class="text-sm text-navy dark:text-navy-bright">[±0.8% Error]</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-obsidian border border-slate-200 dark:border-charcoal">
+                <span class="text-slate-500 dark:text-silver/60 block text-[11px]">Response Time</span>
+                <strong class="text-sm text-navy dark:text-navy-bright">[< 15 ms]</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-obsidian border border-slate-200 dark:border-charcoal">
+                <span class="text-slate-500 dark:text-silver/60 block text-[11px]">Safety Rating</span>
+                <strong class="text-sm text-copper dark:text-copper-bright">[FoS = 2.8]</strong>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-obsidian border border-slate-200 dark:border-charcoal">
+                <span class="text-slate-500 dark:text-silver/60 block text-[11px]">Unit BOM Cost</span>
+                <strong class="text-sm text-copper dark:text-copper-bright">[$135 CAD]</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02: STORY NARRATIVE — WHY / HOW / WHAT                      -->
+    <!-- =================================================================== -->
+    <section class="bg-[#EDF2F7] dark:bg-obsidian py-16 sm:py-20 border-b border-slate-200 dark:border-charcoal">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-8 reveal">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy dark:text-navy-bright">Project
+            Story</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0B1219] dark:text-white mt-1">
+            Objectives, Process & Outcomes
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- WHY -->
+          <div
+            class="card-pop-copper rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper p-6 shadow-xs reveal">
+            <span class="font-mono text-xs font-bold text-copper dark:text-copper-bright">01 // WHY (OBJECTIVES)</span>
+            <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mt-1.5 mb-2">
+              Problem & Constraints
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-silver leading-relaxed">
+              [Concisely state the client/industry need, key design requirements (cost, footprint, power, safety), and
+              why existing off-the-shelf solutions fell short.]
+            </p>
+          </div>
+
+          <!-- HOW -->
+          <div
+            class="card-pop rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-6 shadow-xs reveal">
+            <span class="font-mono text-xs font-bold text-navy dark:text-navy-bright">02 // HOW (PROCESS & ROLE)</span>
+            <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mt-1.5 mb-2">
+              Methodology & Contributions
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-silver leading-relaxed">
+              [Summarize how you approached the problem (requirements decomposition, trade-off matrix, simulation,
+              benchtop testing) and highlight your specific technical contributions.]
+            </p>
+          </div>
+
+          <!-- WHAT -->
+          <div
+            class="card-pop-copper rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper p-6 shadow-xs reveal">
+            <span class="font-mono text-xs font-bold text-copper dark:text-copper-bright">03 // WHAT (OUTCOMES)</span>
+            <h3 class="text-lg font-bold text-[#0B1219] dark:text-white mt-1.5 mb-2">
+              Validated Final Solution
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-silver leading-relaxed">
+              [State the final working prototype delivered, how it performed in verification trials, and which
+              quantitative targets it met or exceeded.]
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03: STICKY VERTICAL-TO-HORIZONTAL ITERATION SLIDER          -->
+    <!-- =================================================================== -->
+    <section class="bg-[#F7F8FA] dark:bg-obsidian border-b border-slate-200 dark:border-charcoal">
+      <div id="scroll-slider-wrapper" class="relative h-[320vh]">
+        <div class="sticky top-16 h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden">
+          <div class="max-w-5xl w-full mx-auto px-5 sm:px-8">
+
+            <!-- Header & Live Stage Counter -->
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-copper dark:text-copper-bright">
+                  Iterative Progression // Scroll Down to Slide ↓
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#0B1219] dark:text-white mt-0.5">
+                  Design Evolution: Concept to Final Prototype
+                </h2>
+              </div>
+
+              <span id="slider-step-label"
+                class="font-mono text-xs font-bold px-3.5 py-1.5 rounded-lg bg-navy text-white shadow-2xs">
+                STAGE 01 / 04
+              </span>
+            </div>
+
+            <!-- Progress Track -->
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-charcoal mb-6 overflow-hidden">
+              <div id="slider-progress-bar"
+                class="h-full bg-gradient-to-r from-navy to-copper rounded-full transition-transform duration-75 origin-left"
+                style="transform: scaleX(0.25);"></div>
+            </div>
+
+            <!-- Horizontal Sliding Track -->
+            <div id="slider-horizontal-track" class="flex gap-6 will-change-transform">
+
+              <!-- STAGE 01 -->
+              <article
+                class="card-pop shrink-0 w-[86vw] sm:w-[440px] rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy/10 text-navy dark:bg-navy/30 dark:text-navy-bright">
+                      STAGE 01 // CONCEPT SKETCH
+                    </span>
+                    <span class="font-mono text-xs text-slate-400 dark:text-silver/60">Phase 1</span>
+                  </div>
+                  <div
+                    class="aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-slate-200 dark:border-charcoal mb-4">
+                    <img src="https://placehold.co/720x405/0E131B/5B9BD5?text=Stage+01+Concept+Sketch+%26+Block+Diagram"
+                      alt="Concept sketch" class="w-full h-full object-cover" />
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                    [Initial Architecture & Trade-Offs]
+                  </h3>
+                  <p class="text-sm text-slate-600 dark:text-silver leading-relaxed">
+                    [Explain your starting concept, key design constraints, and the Pugh matrix trade-offs used to
+                    select this baseline architecture.]
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-slate-200 dark:border-charcoal font-mono text-xs text-navy dark:text-navy-bright font-medium">
+                  Output: System block diagram & sizing calculations
+                </div>
+              </article>
+
+              <!-- STAGE 02 -->
+              <article
+                class="card-pop-copper shrink-0 w-[86vw] sm:w-[440px] rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-copper p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[#FDF2EA] text-copper-deep dark:bg-copper/20 dark:text-copper-bright border border-copper/30">
+                      STAGE 02 // PROTOTYPE V1 & CHALLENGE
+                    </span>
+                    <span class="font-mono text-xs text-slate-400 dark:text-silver/60">Phase 2</span>
+                  </div>
+                  <div
+                    class="aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-slate-200 dark:border-charcoal mb-4">
+                    <img src="https://placehold.co/720x405/0E131B/D68E5C?text=Stage+02+Prototype+v1+Benchtop+Test"
+                      alt="Prototype v1" class="w-full h-full object-cover" />
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                    [Benchtop Build & Bottleneck Discovered]
+                  </h3>
+                  <p class="text-sm text-slate-600 dark:text-silver leading-relaxed">
+                    [Describe what you built for Prototype 1 and the exact failure mode uncovered in testing—e.g.,
+                    "Breadboard switching noise caused ±6% ADC drift under inductive load."]
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-slate-200 dark:border-charcoal font-mono text-xs text-copper dark:text-copper-bright font-medium">
+                  Finding: Signal noise exceeded tolerance target
+                </div>
+              </article>
+
+              <!-- STAGE 03 -->
+              <article
+                class="card-pop shrink-0 w-[86vw] sm:w-[440px] rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-charcoal border-t-[3px] border-t-navy p-6 flex flex-col justify-between shadow-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy/10 text-navy dark:bg-navy/30 dark:text-navy-bright">
+                      STAGE 03 // PCB & SIMULATION REDESIGN
+                    </span>
+                    <span class="font-mono text-xs text-slate-400 dark:text-silver/60">Phase 3</span>
+                  </div>
+                  <div
+                    class="aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-slate-200 dark:border-charcoal mb-4">
+                    <img src="https://placehold.co/720x405/0E131B/5B9BD5?text=Stage+03+Custom+PCB+%26+Filter+Redesign"
+                      alt="PCB redesign" class="w-full h-full object-cover" />
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                    [Engineering Pivot & Simulation Validation]
+                  </h3>
+                  <p class="text-sm text-slate-600 dark:text-silver leading-relaxed">
+                    [Explain the design decision made to solve Stage 02's flaw—e.g., "Designed a 2-layer PCB with
+                    isolated ground planes and a 2nd-order RC low-pass filter."]
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-slate-200 dark:border-charcoal font-mono text-xs text-navy dark:text-navy-bright font-medium">
+                  Decision: Noise floor reduced by 82% in SPICE
+                </div>
+              </article>
+
+              <!-- STAGE 04 -->
+              <article
+                class="card-pop-copper shrink-0 w-[86vw] sm:w-[440px] rounded-2xl bg-white dark:bg-surface border-2 border-navy dark:border-navy-bright p-6 flex flex-col justify-between shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-navy text-white">
+                      STAGE 04 // FINAL VALIDATED BUILD
+                    </span>
+                    <span class="font-mono text-xs text-copper dark:text-copper-bright font-bold">Phase 4</span>
+                  </div>
+                  <div
+                    class="aspect-[16/9] rounded-xl overflow-hidden bg-surface border border-slate-200 dark:border-charcoal mb-4">
+                    <img src="https://placehold.co/720x405/0E131B/D68E5C?text=Stage+04+Final+Validated+Prototype"
+                      alt="Final validated prototype" class="w-full h-full object-cover" />
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-[#0B1219] dark:text-white mb-2">
+                    [Final Integrated System & Verification]
+                  </h3>
+                  <p class="text-sm text-slate-600 dark:text-silver leading-relaxed">
+                    [Summarize final enclosure integration, safety shutoffs, and the quantitative verification test
+                    results proving all project objectives were achieved.]
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-slate-200 dark:border-charcoal font-mono text-xs text-copper dark:text-copper-bright font-bold">
+                  Verified: ±0.8% accuracy across 50 test cycles
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04: CAPTIONED MULTIMEDIA & DEMO VIDEO                       -->
+    <!-- =================================================================== -->
+    <section class="bg-white dark:bg-obsidian py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy dark:text-navy-bright">Visual
+            Evidence</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0B1219] dark:text-white mt-1">
+            Engineering Artifacts & Quantitative Plots
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-silver mt-1">
+            Click any figure card to inspect full-screen. Captions explain what each visual proves.
+          </p>
+        </div>
+
+        <!-- 2x2 Captioned Visual Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <!-- Figure 1 -->
+          <figure
+            class="card-pop group rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal overflow-hidden shadow-xs reveal">
+            <div class="aspect-[16/10] bg-surface overflow-hidden cursor-zoom-in lightbox-trigger"
+              data-title="Fig 1. Custom PCB Layout & Schematic Architecture"
+              data-caption="Two-layer KiCad PCB routing separating high-current switching traces from sensitive analog sensor inputs.">
+              <img src="https://placehold.co/800x500/0E131B/5B9BD5?text=Fig+1.+Custom+PCB+Layout+%26+Schematic"
+                alt="Custom PCB layout"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+            </div>
+            <figcaption class="p-5">
+              <span class="font-mono text-[11px] font-bold text-navy dark:text-navy-bright">FIG 01 // HARDWARE
+                DESIGN</span>
+              <p class="text-sm text-slate-700 dark:text-silver mt-1 leading-relaxed">
+                [Descriptive Caption: Explain what this layout/CAD view demonstrates—such as signal isolation, thermal
+                relief, or modular serviceability.]
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Figure 2 -->
+          <figure
+            class="card-pop-copper group rounded-2xl bg-[#F7F8FA] dark:bg-surface border border-slate-200 dark:border-charcoal overflow-hidden shadow-xs reveal">
+            <div class="aspect-[16/10] bg-surface overflow-hidden cursor-zoom-in lightbox-trigger"
+              data-title="Fig 2. Empirical Validation & Step-Response Plot"
+              data-caption="Oscilloscope and logged telemetry across 50 test cycles comparing Prototype v1 baseline against the final calibrated build.">
+              <img src="https://placehold.co/800x500/0E131B/D68E5C?text=Fig+2.+Empirical+Validation+Test+Plot"
+                alt="Validation test graph"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+            </div>
+            <figcaption class="p-5">
+              <span class="font-mono text-[11px] font-bold text-copper dark:text-copper-bright">FIG 02 // QUANTITATIVE
+                DATA</span>
+              <p class="text-sm text-slate-700 dark:text-silver mt-1 leading-relaxed">
+                [Descriptive Caption: Summarize the key trend shown in your graph/plot so an industry engineer can
+                verify your experimental results immediately.]
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- High-Contrast Steel Navy / Obsidian Demo Video Showcase -->
+        <div
+          class="rounded-2xl bg-navy dark:bg-surface border border-navy-deep dark:border-charcoal shadow-xl p-6 sm:p-8 text-white reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-copper-bright">FIG 03 // PROTOTYPE
+                DEMONSTRATION</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">
+                [Live System Operation Video]
+              </h3>
+              <p class="text-sm text-slate-200 dark:text-silver leading-relaxed">
+                [Caption: Describe what this short video demonstrates—full operating cycle, real-time sensor readout,
+                and safety shutoff. Replace the frame on the right with your Unlisted YouTube embed.]
+              </p>
+            </div>
+            <div class="lg:col-span-7">
+              <div
+                class="aspect-video w-full rounded-xl overflow-hidden bg-obsidian border border-white/15 dark:border-charcoal flex flex-col items-center justify-center p-6 text-center">
+                <!-- Replace with: <iframe class="w-full h-full" src="https://www.youtube.com/embed/YOUR_ID" title="Capstone Demo" frameborder="0" allowfullscreen></iframe> -->
+                <div
+                  class="w-12 h-12 rounded-full bg-copper/25 border border-copper-bright text-copper-bright flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+                <p class="text-sm font-semibold text-white">[Paste Unlisted YouTube / Video Embed Here]</p>
+                <p class="text-xs font-mono text-silver/70 mt-1">Keep under 90 seconds for quick reviewer playback</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#F7F8FA] dark:bg-obsidian border-t border-slate-200 dark:border-charcoal py-8">
+    <div
+      class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-silver/60">
+      <p>© 2026 Hunter Pettefer • Electrical Engineering ePortfolio</p>
+      <div class="flex items-center gap-6 font-mono">
+        <a href="index.html" class="hover:text-[#0B1219] dark:hover:text-white transition">01. About Me</a>
+        <a href="Capstone Project.html" class="text-navy dark:text-navy-bright font-bold">02. Capstone Project</a>
+        <a href="reflection.html" class="hover:text-[#0B1219] dark:hover:text-white transition">Reflection</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 backdrop-blur-sm p-4" role="dialog"
+    aria-modal="true">
+    <div class="max-w-4xl w-full rounded-2xl bg-surface border border-charcoal overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-charcoal">
+        <h3 id="lightbox-title" class="text-sm sm:text-base font-bold text-white truncate pr-4">Figure Preview</h3>
+        <button id="lightbox-close" type="button" aria-label="Close modal"
+          class="p-1.5 rounded-lg bg-charcoal/50 hover:bg-copper text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="bg-obsidian flex items-center justify-center max-h-[65vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="Expanded figure" class="max-h-[65vh] w-auto object-contain" />
+      </div>
+      <div class="px-5 py-4 border-t border-charcoal">
+        <p id="lightbox-caption" class="text-xs sm:text-sm text-silver leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem('hp-portfolio-theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark');
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('hp-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Sticky Vertical-Scroll-to-Horizontal Slider with Smooth Lerp
+      const sliderWrapper = document.getElementById('scroll-slider-wrapper');
+      const sliderTrack = document.getElementById('slider-horizontal-track');
+      const sliderProgress = document.getElementById('slider-progress-bar');
+      const sliderLabel = document.getElementById('slider-step-label');
+
+      if (sliderWrapper && sliderTrack) {
+        const totalSteps = sliderTrack.children.length;
+        let currentX = 0;
+        let targetX = 0;
+
+        const calculateTargetScroll = () => {
+          const rect = sliderWrapper.getBoundingClientRect();
+          const scrollableDistance = sliderWrapper.offsetHeight - window.innerHeight;
+          if (scrollableDistance <= 0) return;
+
+          const rawProgress = -rect.top / scrollableDistance;
+          const progress = Math.min(1, Math.max(0, rawProgress));
+
+          const containerWidth = sliderTrack.parentElement.clientWidth;
+          const maxTranslate = Math.max(0, sliderTrack.scrollWidth - containerWidth + 32);
+          targetX = progress * maxTranslate;
+
+          if (sliderProgress) {
+            sliderProgress.style.transform = `scaleX(${0.25 + progress * 0.75})`;
+          }
+          if (sliderLabel) {
+            const activeStep = Math.min(totalSteps, Math.floor(progress * totalSteps) + 1);
+            sliderLabel.textContent = `STAGE 0${activeStep} / 0${totalSteps}`;
+          }
+        };
+
+        const animateSlider = () => {
+          currentX += (targetX - currentX) * 0.12;
+          sliderTrack.style.transform = `translate3d(-${currentX.toFixed(2)}px, 0, 0)`;
+          requestAnimationFrame(animateSlider);
+        };
+
+        window.addEventListener('scroll', calculateTargetScroll, { passive: true });
+        window.addEventListener('resize', calculateTargetScroll, { passive: true });
+        calculateTargetScroll();
+        animateSlider();
+      }
+
+      // Lightbox Modal
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-img');
+      const modalTitle = document.getElementById('lightbox-title');
+      const modalCaption = document.getElementById('lightbox-caption');
+
+      document.querySelectorAll('.lightbox-trigger').forEach(el => {
+        el.addEventListener('click', () => {
+          const img = el.querySelector('img');
+          if (!img) return;
+          modalImg.src = img.src;
+          modalTitle.textContent = el.getAttribute('data-title') || 'Figure';
+          modalCaption.textContent = el.getAttribute('data-caption') || '';
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      document.getElementById('lightbox-close').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    });
+  </script>
+</body>
+
+</html>
